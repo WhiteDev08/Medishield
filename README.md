@@ -195,3 +195,13 @@ Medishield AI demonstrates that combining:
 - **Sequential RAG reasoning**  
 
 results in a **robust, explainable, and real-world-ready healthcare AI system**.
+
+
+---
+
+## 🖥️ Frontend Dashboard
+
+<img width="1732" height="898" alt="Screenshot 2026-04-05 152540" src="https://github.com/user-attachments/assets/2387760b-94c8-41c1-abe9-c78f6157422b" />
+<br><br>
+<img width="1667" height="895" alt="Screenshot 2026-04-05 152546" src="https://github.com/user-attachments/assets/851defd0-2c49-4486-a7cb-9e7e8149a9de" />
+
