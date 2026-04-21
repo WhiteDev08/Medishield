@@ -111,19 +111,72 @@ The selection is based on:
 - Enhances transparency for clinical usage  
 
 ---
-
 #### 3. Sequential RAG Pipeline (Pinecone)
 
 - Uses **Pinecone vector database** for retrieval  
-- Implements **multi-step (sequential) reasoning**
+- Implements **system-aware contextual reasoning (not external knowledge retrieval)**  
 
-### Workflow:
-1. Generate query from model output  
-2. Retrieve relevant medical knowledge  
-3. Refine query iteratively  
-4. Generate final explanation  
+### What is Stored:
+We store three key internal documents:
+1. **Centralized Model Information**
+2. **System Architecture Description**
+3. **Dataset & Preprocessing Details**
 
-👉 Produces **context-aware, clinically meaningful insights**
+👉 This ensures the LLM has full awareness of:
+- Model behavior  
+- System design  
+- Data distribution  
+
+---
+
+### Role in Orchestrator Agent:
+
+After each round:
+1. Collect client metrics:
+   - Loss divergence  
+   - Weight/gradient variance  
+   - Training stability  
+
+2. Query RAG to retrieve relevant system context  
+
+3. Combine:
+   - Retrieved context  
+   - Current metrics  
+   - Decision rules  
+
+4. LLM predicts the best aggregation strategy:
+   - **FedAvg** → Stable conditions  
+   - **FedProx** → High client drift / non-IID instability  
+
+👉 This makes the decision:
+- Context-aware  
+- Adaptive  
+- Grounded in system understanding  
+
+---
+
+### Role in Explanation Agent:
+
+After all rounds:
+- Queries same RAG knowledge base  
+- Uses:
+  - Training behavior  
+  - Algorithm switches  
+  - System + dataset context  
+
+👉 Generates a final report explaining:
+- Why specific algorithms were chosen  
+- Impact of non-IID data  
+- Overall system performance  
+
+---
+
+### Key Insight:
+
+👉 This is **not traditional RAG for external knowledge retrieval**  
+
+It acts as:
+> A **system-awareness layer** that helps agents understand, reason, and make intelligent decisions within the federated learning pipeline
 
 ---
 
