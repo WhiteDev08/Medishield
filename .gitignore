@@ -1,0 +1,12 @@
+venv/
+.env
+*.npy
+*.txt
+*.csv
+*.json
+images/
+.vscode/
+.idea/
+__pycache__/
+*.npy
+results
